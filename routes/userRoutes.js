@@ -1,23 +1,31 @@
 const express = require("express");
-const { getAllUsers, getUserById } = require("../controllers/userController");
+const { getAllUsers, getUserById, registerUser, loginUser } = require("../controllers/userController");
 
+// Router
 const userRouter = express.Router();
 
 /**
- * GET /user/
+ * GET /api/user/
  */
 userRouter.get("/", getAllUsers);
-// userRouter.get('/', (req, res) => {
-//     res.send('sending all users...');
-// });
+
+/**
+ * GET /api/user/:id
+ */
+userRouter.get("/:id", getUserById);
+
+/**
+ * POST /api/user/register
+ */
+userRouter.post('/register', registerUser)
 
 
 /**
- * GET /user/:id
- */
-userRouter.get("/:id", getUserById);
-// userRouter.get('/:id', (req, res) => {
-//     res.send(`Data for user: ${req.params.id}`);
-// });
+ * POST /api/user/login
+*/
+userRouter.post('/login',loginUser);
+
+
+
 
 module.exports = userRouter;

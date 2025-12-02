@@ -1,11 +1,16 @@
 const express = require('express');
 const morgan = require('morgan');
+const mongoose = require('mongoose');
 
 // Set up all variables in the .env file
 require('dotenv').config();
 
-const PORT = process.env.PORT || 4000;
 
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log('Successfully Connected to MongoDB!'))
+.catch(err => console.error('Connection error', err));
+
+const PORT = process.env.PORT || 4000;
 const app = express()
 
 

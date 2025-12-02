@@ -1,12 +1,18 @@
 const User = require("../models/User");
-const jwt = require("jsonwebtoken");
+const jwt = require('jsonwebtoken');
 
 const secret = process.env.JWT_SECRET;
-const expiration = '2h';
+const expiration = '2h'; // Token will be valid for 2 hours
 
+async function getAllUsers(req, res) {
+  console.log(req.user);
 
-function getAllUsers(req, res) {
-  res.send("Sending all users...");
+  if (!req.user) {
+    return res.status(401).json({ message: 'You must be logged in to see this!' });
+  }
+  
+  const users = await User.find({});
+  res.json(users);
 }
 
 function getUserById(req, res) {
@@ -35,6 +41,7 @@ async function registerUser(req, res) {
   }
 }
 
+
 /**
  * 
  * Login User
@@ -60,7 +67,8 @@ async function loginUser(req, res) {
     const payload ={
       _id: dbUser._id,
       username: dbUser.username,
-      email: dbUser.email
+      email: dbUser.email,
+      role: dbUser.role
     }
 
     // Create Token

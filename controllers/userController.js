@@ -1,6 +1,9 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 
+const secret = process.env.JWT_SECRET;
+const expiration = '2h';
+
 
 function getAllUsers(req, res) {
   res.send("Sending all users...");
